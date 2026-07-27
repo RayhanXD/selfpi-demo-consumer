@@ -5,11 +5,11 @@ from __future__ import annotations
 import stripe
 
 # True call sites — SelfPI demo bump renames source → payment_method
-charge = stripe.Charge.create(source="tok_123")
+charge = stripe.Charge.create(payment_method="tok_123")
 
 
 def charge_customer(customer_card: str) -> object:
-    return stripe.Charge.create(source=customer_card)
+    return stripe.Charge.create(payment_method=customer_card)
 
 
 # False positive trap — in a comment, should not score as a real site
